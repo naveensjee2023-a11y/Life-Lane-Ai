@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency History · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="history" data-role="hospital">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="file"></span> System management</div>
+            <h1>Emergency history</h1>
+            <p>Search and audit past emergency trips across the network. Times, response durations and traffic delays are simulated demo records.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="analytics.html"><span data-icon="sparkles"></span>Analytics</a>
+            <button class="btn btn-primary" id="exportHistory"><span data-icon="download"></span>Export CSV</button>
+          </div>
+        </div>
+
+        <div class="grid g-4">
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Total records</div><div class="kpi-val">24</div></div><div class="kpi-ico blue"><span data-icon="file"></span></div></div><div class="kpi-foot"><span class="small muted">24 Nov – 03 Dec 2026</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Completed</div><div class="kpi-val">22</div></div><div class="kpi-ico green"><span data-icon="checkCircle"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowUpRight"></span>91.7%</span><span class="small muted">completion rate</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Avg total time</div><div class="kpi-val">21<small>m 48s</small></div></div><div class="kpi-ico amber"><span data-icon="timer"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowDownRight"></span>2m 06s</span><span class="small muted">vs last week</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Avg traffic delay</div><div class="kpi-val">3<small>m 41s</small></div></div><div class="kpi-ico violet"><span data-icon="traffic"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowDownRight"></span>18%</span><span class="small muted">reduction</span></div></div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-hd">
+            <div><div class="card-title"><span data-icon="filter"></span>Trip records</div><div class="card-sub">Filter, search and export emergency history</div></div>
+            <span class="badge badge-info" id="historyCount">24 records · page 1 of 3</span>
+          </div>
+          <div class="table-toolbar">
+            <div class="input-icon" style="width:250px"><span data-icon="search"></span><input class="input" id="historySearch" type="search" placeholder="Search ID, patient, hospital…"></div>
+            <select class="select" id="historyType" style="width:150px">
+              <option value="all">All types</option>
+              <option>Heart Attack</option><option>Stroke</option><option>Accident</option><option>Trauma</option><option>Respiratory</option><option>Other</option>
+            </select>
+            <select class="select" id="historyHospital" style="width:185px">
+              <option value="all">All hospitals</option>
+              <option>Apollo Hospital</option><option>MIOT International</option><option>Kauvery Hospital</option><option>Fortis Malar</option><option>Sri Ramachandra</option>
+            </select>
+            <select class="select" id="historyStatus" style="width:140px">
+              <option value="all">All status</option>
+              <option>Completed</option><option>Active</option><option>Cancelled</option>
+            </select>
+            <input class="input" id="historyFrom" type="date" style="width:150px" aria-label="From date">
+            <input class="input" id="historyTo" type="date" style="width:150px" aria-label="To date">
+            <button class="btn btn-outline btn-sm" id="historyReset"><span data-icon="refresh"></span>Reset</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Emergency ID</th><th>Patient</th><th>Ambulance</th><th>Type</th><th>Hospital</th><th>Start</th><th>Arrival</th><th>Total</th><th>Traffic delay</th><th>Status</th></tr></thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+          <div class="table-foot">
+            <span>Showing filtered emergency records · all data simulated</span>
+            <div class="pager" id="historyPager"></div>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="align-items:start">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="sparkles"></span>Historical insights</div><div class="card-sub">AI summary of the last 24 trips</div></div><span class="badge badge-violet">AI</span></div>
+            <div class="ai-callout">
+              <div class="ai-ico"><span data-icon="zap"></span></div>
+              <div><strong>Cardiac cases dominate</strong><p>Heart attacks account for 29% of trips this week. Apollo Hospital received the largest share (7) and maintained a 92% readiness score on arrival.</p></div>
+            </div>
+            <div class="note green mt-16"><span data-icon="checkCircle"></span>Traffic clearance reduced average delay by 18% compared with manual signal control.</div>
+            <div class="note amber mt-16"><span data-icon="alert"></span>Two trips were cancelled after patient handover to a private vehicle. Review dispatch confirmation policy.</div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="building"></span>Top receiving hospitals</div><div class="card-sub">By trip volume</div></div></div>
+            <div class="hbar-row"><span class="small">Apollo</span><div class="hbar-track"><div class="hbar-fill green" style="width:88%"></div></div><span class="hbar-val">7</span></div>
+            <div class="hbar-row"><span class="small">MIOT</span><div class="hbar-track"><div class="hbar-fill" style="width:62%"></div></div><span class="hbar-val">5</span></div>
+            <div class="hbar-row"><span class="small">Kauvery</span><div class="hbar-track"><div class="hbar-fill green" style="width:50%"></div></div><span class="hbar-val">4</span></div>
+            <div class="hbar-row"><span class="small">Fortis Malar</span><div class="hbar-track"><div class="hbar-fill amber" style="width:38%"></div></div><span class="hbar-val">3</span></div>
+            <div class="hbar-row"><span class="small">Sri Ramachandra</span><div class="hbar-track"><div class="hbar-fill" style="width:38%"></div></div><span class="hbar-val">3</span></div>
+            <div class="divider"></div>
+            <div class="row between"><span class="small muted">Total trips in view</span><strong style="font-size:11px">22 completed · 1 active · 1 cancelled</strong></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

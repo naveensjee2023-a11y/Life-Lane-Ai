@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Timeline · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="timeline" data-role="ambulance">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="activity"></span> Emergency record</div>
+            <h1>EMG-2026-1042 · Ravi Kumar</h1>
+            <p>Complete event log for the cardiac emergency. Every acknowledgement and clearance is timestamped for audit.</p>
+          </div>
+          <div class="page-actions">
+            <span class="live red" data-timeline-live><span class="dot"></span>Emergency in progress</span>
+            <a class="btn btn-outline" href="ambulance.html"><span data-icon="ambulance"></span>Dashboard</a>
+            <button class="btn btn-success" data-action="mark-arrived"><span data-icon="checkCircle"></span>Mark patient arrived</button>
+          </div>
+        </div>
+
+        <div class="note blue mb-12" data-timeline-banner><span data-icon="info"></span>AMB-104 is en route to Apollo Hospital. Estimated arrival at <strong>10:27 AM</strong> · 14 minutes remaining.</div>
+
+        <div class="grid g-3" style="grid-template-columns:1.5fr 1fr;align-items:start">
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="activity"></span>Event timeline</div><div class="card-sub">All times local · Chennai (IST)</div></div>
+                <span class="badge badge-critical">Critical</span>
+              </div>
+              <div class="timeline">
+                <div class="tl-item done">
+                  <div class="tl-time">10:02</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="siren"></span></div></div>
+                  <div class="tl-body"><h4>Emergency trip started <span class="tl-tag red">Trip</span></h4><p>AMB-104 dispatched for Ravi Kumar (45, Heart Attack) from Poonamallee High Road. GPS tracking activated. EMG-2026-1042 created.</p></div>
+                </div>
+                <div class="tl-item done">
+                  <div class="tl-time">10:05</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="wind"></span></div></div>
+                  <div class="tl-body"><h4>Patient stabilised in ambulance <span class="tl-tag blue">Clinical</span></h4><p>Oxygen support started at 4L/min. IV access secured. Patient conscious and responsive, HR 112 bpm.</p></div>
+                </div>
+                <div class="tl-item done">
+                  <div class="tl-time">10:07</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="pill"></span></div></div>
+                  <div class="tl-body"><h4>Aspirin 300mg administered <span class="tl-tag blue">Clinical</span></h4><p>Paramedic administered loading dose. 12-lead ECG transmitted to Apollo cath lab two minutes later.</p></div>
+                </div>
+                <div class="tl-item done">
+                  <div class="tl-time">10:08</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="hospital"></span></div></div>
+                  <div class="tl-body"><h4>Apollo Hospital notified <span class="tl-tag green">Hospital</span></h4><p>Patient details, vitals and ETA shared with ER. Cardiac Bay 2 reserved and Dr. Arjun alerted.</p></div>
+                </div>
+                <div class="tl-item done">
+                  <div class="tl-time">10:09</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="traffic"></span></div></div>
+                  <div class="tl-body"><h4>Anna Nagar priority signal activated <span class="tl-tag green">Traffic</span></h4><p>Corridor A-12 held green by Insp. Ramesh K. Estimated 3m 12s saved at the first junction.</p></div>
+                </div>
+                <div class="tl-item done">
+                  <div class="tl-time">10:12</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="checkCircle"></span></div></div>
+                  <div class="tl-body"><h4>Hospital readiness confirmed <span class="tl-tag green">Hospital</span></h4><p>Cardiac Bay 2, ICU Bed 07 and O+ blood units confirmed. Cath team scrubbing in.</p></div>
+                </div>
+                <div class="tl-item current">
+                  <div class="tl-time">10:16</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="route"></span></div></div>
+                  <div class="tl-body"><h4>Ambulance en route · Route A <span class="tl-tag blue">Tracking</span></h4><p>18.4 km remaining. Koyambedu clearance preparing; Vadapalani adaptive green. ETA 10:27 AM.</p></div>
+                </div>
+                <div class="tl-item future">
+                  <div class="tl-time" data-arrival-time>10:27</div>
+                  <div class="tl-rail"><div class="tl-dot"><span data-icon="hospital"></span></div></div>
+                  <div class="tl-body"><h4>Patient arrival at Apollo Hospital <span class="tl-tag">Planned</span></h4><p>ER handover to Dr. Arjun and Priya S. Emergency record will close automatically.</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="timer"></span>Arrival countdown</div><div class="card-sub">Live from AMB-104</div></div><span class="badge badge-ok">On time</span></div>
+              <div style="text-align:center;padding:6px 0 12px">
+                <div style="font-family:var(--mono);font-size:50px;font-weight:600;letter-spacing:-.03em;line-height:1" data-eta="840">14:00</div>
+                <div class="small muted" style="margin-top:5px">until arrival at <span data-hospital>Apollo Hospital</span></div>
+              </div>
+              <div class="stat-strip" style="grid-template-columns:1fr 1fr">
+                <div class="stat-cell"><span>Distance</span><strong>18.4 km</strong><small>Route A</small></div>
+                <div class="stat-cell"><span>Speed</span><strong>72 km/h</strong><small>in corridor</small></div>
+                <div class="stat-cell"><span>Junctions</span><strong>3</strong><small>2 cleared</small></div>
+                <div class="stat-cell"><span>Time saved</span><strong class="green">8 min</strong><small>vs standard</small></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="user"></span>Patient summary</div><div class="card-sub">EMG-2026-1042</div></div><span class="badge badge-critical" data-pt-priority>Critical</span></div>
+              <div class="hero-mini">
+                <div class="blood-chip">O+<small>Blood</small></div>
+                <div class="grow"><strong style="font-size:13px" data-pt-name>Ravi Kumar</strong><div class="small muted" data-pt-meta>45 yrs · Male · O+ · Heart Attack</div></div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between"><span class="small muted">Assigned doctor</span><strong style="font-size:11px">Dr. Arjun</strong></div>
+              <div class="row between mt-16"><span class="small muted">Assigned nurse</span><strong style="font-size:11px">Priya S.</strong></div>
+              <div class="row between mt-16"><span class="small muted">Destination</span><strong style="font-size:11px" data-hospital>Apollo Hospital</strong></div>
+              <div class="row between mt-16"><span class="small muted">Trip start</span><strong style="font-size:11px">10:02 AM</strong></div>
+              <div class="row between mt-16"><span class="small muted">Arrival</span><strong style="font-size:11px" data-arrival-time>Pending</strong></div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="checkCircle"></span>Completion checklist</div><div class="card-sub">Auto-verified events</div></div></div>
+              <div class="list">
+                <div class="list-row"><div class="list-ico green"><span data-icon="check"></span></div><div class="list-main grow"><strong>Trip dispatched</strong><span>10:02 AM</span></div><span class="badge badge-ok">Logged</span></div>
+                <div class="list-row"><div class="list-ico green"><span data-icon="check"></span></div><div class="list-main grow"><strong>Hospital notified</strong><span>10:08 AM</span></div><span class="badge badge-ok">Logged</span></div>
+                <div class="list-row"><div class="list-ico green"><span data-icon="check"></span></div><div class="list-main grow"><strong>Traffic clearance</strong><span>10:09 AM</span></div><span class="badge badge-ok">Logged</span></div>
+                <div class="list-row"><div class="list-ico amber"><span data-icon="clock"></span></div><div class="list-main grow"><strong>Patient handover</strong><span>Awaiting arrival</span></div><span class="badge badge-warn">Pending</span></div>
+              </div>
+              <button class="btn btn-success btn-block mt-16" data-action="mark-arrived"><span data-icon="checkCircle"></span>Mark patient arrived</button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

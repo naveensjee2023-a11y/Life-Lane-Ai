@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resource Management · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="resources" data-role="hospital">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="layers"></span> System management</div>
+            <h1>Resource management</h1>
+            <p>Update live availability across Apollo Hospital. Changes are shared with hospital command, dispatch and the AI routing engine.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="hospital.html"><span data-icon="hospital"></span>Hospital command</a>
+            <button class="btn btn-primary" data-action="save-resources"><span data-icon="check"></span>Save changes</button>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-cell"><span>Ambulances available</span><strong class="green">7 / 12</strong><small>5 on active trips</small></div>
+          <div class="stat-cell"><span>ICU beds free</span><strong class="blue">3 / 24</strong><small>78% occupancy</small></div>
+          <div class="stat-cell"><span>Ventilators free</span><strong>4 / 18</strong><small>2 reserved</small></div>
+          <div class="stat-cell"><span>ER bays open</span><strong class="green">4 / 6</strong><small>2 preparing</small></div>
+        </div>
+
+        <div class="grid g-3 mt-16">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="ambulance"></span>Ambulance fleet</div><div class="card-sub">Apollo + partner units</div></div><span class="badge badge-ok">7 available</span></div>
+            <div class="resource-status segmented" style="margin-bottom:12px">
+              <button class="seg-btn active" data-tone="green">Available</button>
+              <button class="seg-btn" data-tone="amber">On trip</button>
+              <button class="seg-btn" data-tone="red">Maintenance</button>
+            </div>
+            <div class="row between"><span class="small muted">Units ready for dispatch</span><strong id="ambAvailable">7</strong></div>
+            <div class="row between mt-16"><span class="small muted">Rapid response bikes</span><strong>2</strong></div>
+            <div class="row between mt-16"><span class="small muted">ALS units</span><strong>5</strong></div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="small muted">Adjust available units</span>
+              <div class="row" style="gap:5px">
+                <button class="seg-btn" data-step="down" data-step-target="ambAvailable" style="min-width:34px">−</button>
+                <button class="seg-btn" data-step="up" data-step-target="ambAvailable" style="min-width:34px">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="bed"></span>ICU &amp; beds</div><div class="card-sub">Critical care capacity</div></div><span class="badge badge-warn">78% full</span></div>
+            <div class="resource-status segmented" style="margin-bottom:12px">
+              <button class="seg-btn active" data-tone="green">Open</button>
+              <button class="seg-btn" data-tone="amber">Reserved</button>
+              <button class="seg-btn" data-tone="red">Full</button>
+            </div>
+            <div class="row between"><span class="small muted">ICU beds available</span><strong id="icuBeds">3</strong></div>
+            <div class="row between mt-16"><span class="small muted">Cardiac ICU</span><strong>1</strong></div>
+            <div class="row between mt-16"><span class="small muted">General beds</span><strong>22</strong></div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="small muted">Adjust ICU beds</span>
+              <div class="row" style="gap:5px">
+                <button class="seg-btn" data-step="down" data-step-target="icuBeds" style="min-width:34px">−</button>
+                <button class="seg-btn" data-step="up" data-step-target="icuBeds" style="min-width:34px">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="wind"></span>Ventilators</div><div class="card-sub">Respiratory support</div></div><span class="badge badge-ok">4 free</span></div>
+            <div class="resource-status segmented" style="margin-bottom:12px">
+              <button class="seg-btn active" data-tone="green">Ready</button>
+              <button class="seg-btn" data-tone="amber">In use</button>
+              <button class="seg-btn" data-tone="red">Service</button>
+            </div>
+            <div class="row between"><span class="small muted">Ventilators available</span><strong id="vents">4</strong></div>
+            <div class="row between mt-16"><span class="small muted">High-flow O₂</span><strong>6</strong></div>
+            <div class="row between mt-16"><span class="small muted">Reserved for AMB-104</span><strong style="color:#b45309">1</strong></div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="small muted">Adjust ventilators</span>
+              <div class="row" style="gap:5px">
+                <button class="seg-btn" data-step="down" data-step-target="vents" style="min-width:34px">−</button>
+                <button class="seg-btn" data-step="up" data-step-target="vents" style="min-width:34px">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="activity"></span>ER bays</div><div class="card-sub">Emergency receiving</div></div><span class="badge badge-ok">4 open</span></div>
+            <div class="resource-status segmented" style="margin-bottom:12px">
+              <button class="seg-btn active" data-tone="green">Open</button>
+              <button class="seg-btn" data-tone="amber">Preparing</button>
+              <button class="seg-btn" data-tone="red">Occupied</button>
+            </div>
+            <div class="row between"><span class="small muted">ER bays available</span><strong id="erBays">4</strong></div>
+            <div class="row between mt-16"><span class="small muted">Cardiac Bay 2</span><strong style="color:#15803d">Reserved</strong></div>
+            <div class="row between mt-16"><span class="small muted">Trauma bays</span><strong>2</strong></div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="small muted">Adjust ER bays</span>
+              <div class="row" style="gap:5px">
+                <button class="seg-btn" data-step="down" data-step-target="erBays" style="min-width:34px">−</button>
+                <button class="seg-btn" data-step="up" data-step-target="erBays" style="min-width:34px">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="droplet"></span>Blood bank</div><div class="card-sub">Units by group</div></div><span class="badge badge-ok">Stocked</span></div>
+            <div class="resource-status segmented" style="margin-bottom:12px">
+              <button class="seg-btn active" data-tone="green">Sufficient</button>
+              <button class="seg-btn" data-tone="amber">Low</button>
+              <button class="seg-btn" data-tone="red">Critical</button>
+            </div>
+            <div class="row between"><span class="small muted">O+ units</span><strong id="bloodO">4</strong></div>
+            <div class="row between mt-16"><span class="small muted">O− units</span><strong>2</strong></div>
+            <div class="row between mt-16"><span class="small muted">AB− units</span><strong style="color:#b45309">1</strong></div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="small muted">Adjust O+ units</span>
+              <div class="row" style="gap:5px">
+                <button class="seg-btn" data-step="down" data-step-target="bloodO" style="min-width:34px">−</button>
+                <button class="seg-btn" data-step="up" data-step-target="bloodO" style="min-width:34px">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="users"></span>Clinical staff</div><div class="card-sub">On shift right now</div></div><span class="badge badge-ok">On duty</span></div>
+            <div class="resource-status segmented" style="margin-bottom:12px">
+              <button class="seg-btn active" data-tone="green">On duty</button>
+              <button class="seg-btn" data-tone="amber">On call</button>
+              <button class="seg-btn" data-tone="red">Off shift</button>
+            </div>
+            <div class="row between"><span class="small muted">Doctors on shift</span><strong id="doctors">18</strong></div>
+            <div class="row between mt-16"><span class="small muted">Nurses on shift</span><strong>41</strong></div>
+            <div class="row between mt-16"><span class="small muted">Cath technicians</span><strong>3</strong></div>
+            <div class="divider"></div>
+            <div class="row between">
+              <span class="small muted">Adjust doctors on shift</span>
+              <div class="row" style="gap:5px">
+                <button class="seg-btn" data-step="down" data-step-target="doctors" style="min-width:34px">−</button>
+                <button class="seg-btn" data-step="up" data-step-target="doctors" style="min-width:34px">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="align-items:start">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="hospital"></span>Hospital capacity snapshot</div><div class="card-sub">All connected facilities</div></div><a class="card-link" href="admin.html">Admin view <span data-icon="chevronRight"></span></a></div>
+            <div class="table-wrap">
+              <table class="table compact">
+                <thead><tr><th>Hospital</th><th>ICU</th><th>Vents</th><th>ER</th><th>Readiness</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="cell-strong">Apollo Hospital</span><span class="cell-sub">Greams Road</span></td><td>3 / 24</td><td>4 / 18</td><td>4 / 6</td><td><span class="badge badge-ok">92%</span></td><td><span class="badge badge-ok">Ready</span></td></tr>
+                  <tr><td><span class="cell-strong">MIOT International</span><span class="cell-sub">Manapakkam</span></td><td>6 / 32</td><td>7 / 22</td><td>3 / 8</td><td><span class="badge badge-ok">86%</span></td><td><span class="badge badge-ok">Ready</span></td></tr>
+                  <tr><td><span class="cell-strong">Kauvery Hospital</span><span class="cell-sub">Alwarpet</span></td><td>9 / 28</td><td>9 / 20</td><td>4 / 7</td><td><span class="badge badge-ok">95%</span></td><td><span class="badge badge-ok">Ready</span></td></tr>
+                  <tr><td><span class="cell-strong">Fortis Malar</span><span class="cell-sub">Adyar</span></td><td>1 / 18</td><td>1 / 12</td><td>1 / 4</td><td><span class="badge badge-warn">64%</span></td><td><span class="badge badge-high">Busy</span></td></tr>
+                  <tr><td><span class="cell-strong">Sri Ramachandra</span><span class="cell-sub">Porur</span></td><td>4 / 26</td><td>6 / 16</td><td>2 / 6</td><td><span class="badge badge-info">78%</span></td><td><span class="badge badge-ok">Ready</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="sparkles"></span>AI resource recommendation</div><div class="card-sub">Generated 2 minutes ago</div></div><span class="badge badge-violet">AI</span></div>
+            <div class="ai-callout">
+              <div class="ai-ico"><span data-icon="alert"></span></div>
+              <div><strong>Rebalance ventilators</strong><p>Fortis Malar is down to 1 ventilator. Transfer 2 units from MIOT International to keep the Adyar corridor respiratory-ready for the next 6 hours.</p></div>
+            </div>
+            <div class="note amber mt-16"><span data-icon="alert"></span>Emergency demand is 18% above the 7-day average. Keep at least 3 ICU beds free at Apollo until 14:00.</div>
+            <div class="note blue mt-16"><span data-icon="info"></span>Resource changes are simulated and reset with the demo. AI recommendations are illustrative only.</div>
+            <div class="row wrap mt-16" style="gap:8px">
+              <button class="btn btn-primary" data-action="save-resources"><span data-icon="check"></span>Apply &amp; save changes</button>
+              <a class="btn btn-outline" href="analytics.html"><span data-icon="sparkles"></span>View analytics</a>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

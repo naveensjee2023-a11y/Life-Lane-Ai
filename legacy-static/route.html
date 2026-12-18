@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Route &amp; Traffic · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="route" data-role="ambulance">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="route"></span> AI route prediction</div>
+            <h1>Fastest corridor to <span data-hospital>Apollo Hospital</span></h1>
+            <p>LifeLane AI evaluates live congestion, signal state and junction clearance delays to keep AMB-104 on the fastest possible path.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="ambulance.html"><span data-icon="ambulance"></span>Dashboard</a>
+            <button class="btn btn-primary" data-action="simulate-clearance"><span data-icon="traffic"></span>Simulate clearance</button>
+          </div>
+        </div>
+
+        <div class="grid g-4">
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Recommended route</div><div class="kpi-val">Route A</div></div><div class="kpi-ico green"><span data-icon="route"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowDownRight"></span>8 min saved</span><span class="small muted">vs Route B</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">AI confidence</div><div class="kpi-val">94<small>%</small></div></div><div class="kpi-ico violet"><span data-icon="sparkles"></span></div></div><div class="kpi-foot"><span class="small muted">Model: LifeLane Flow v2.4</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Distance</div><div class="kpi-val">18.4<small>km</small></div></div><div class="kpi-ico blue"><span data-icon="mapPin"></span></div></div><div class="kpi-foot"><span class="small muted">3 junctions · 2 signals</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Predicted ETA</div><div class="kpi-val">14<small>min</small></div></div><div class="kpi-ico red"><span data-icon="timer"></span></div></div><div class="kpi-foot"><span class="badge badge-ok">On schedule</span></div></div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="grid-template-columns:1.55fr 1fr;align-items:start">
+          <div class="stack">
+            <div class="card map-card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="map"></span>AI-selected route · Route A</div><div class="card-sub">Green corridor overlays update every 5 seconds</div></div>
+                <span class="badge badge-violet"><span data-icon="sparkles"></span>AI route</span>
+              </div>
+              <div class="map-wrap tall" data-map="route">
+                <div class="map-overlay map-live"><span class="dot"></span> Live traffic overlay</div>
+                <div class="map-overlay map-next"><span class="ico" data-icon="navigation"></span>Next: <strong>Koyambedu Junction</strong> in <em>7 min</em></div>
+                <div class="map-overlay map-tools"><button type="button">+</button><button type="button">−</button></div>
+                <div class="map-overlay map-legend">
+                  <span><i class="route"></i>AI route</span>
+                  <span><i class="clear"></i>Cleared</span>
+                  <span><i class="congest"></i>Congestion</span>
+                  <span><i class="crit"></i>Ambulance</span>
+                </div>
+                <div class="map-overlay map-scale">1 km</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="traffic"></span>Junction clearance plan</div><div class="card-sub">Priority requests sent to traffic control</div></div>
+                <span class="badge badge-info">2 of 3 active</span>
+              </div>
+              <div class="grid g-3" style="gap:10px">
+                <div class="junction-card active">
+                  <div class="junction-top">
+                    <div class="row" style="gap:8px"><span class="junction-id">1</span><div><div class="junction-name">Anna Nagar Signal</div><div class="junction-corridor">Corridor A-12 · 4.2 km</div></div></div>
+                    <div class="junction-eta"><strong>3 min</strong><span>away</span></div>
+                  </div>
+                  <div class="junction-meta">
+                    <span class="badge badge-ok" data-clearance-badge>CLEARANCE ACTIVE</span>
+                    <span class="badge badge-ok" data-signal-badge>GREEN</span>
+                    <span class="signal-light"><i class="r"></i><i class="a"></i><i class="g on"></i></span>
+                  </div>
+                  <div class="junction-foot"><span class="small muted">Heavy traffic · priority held</span><strong class="small" style="color:#15803d" data-clearance-eta>Cleared</strong></div>
+                </div>
+                <div class="junction-card preparing">
+                  <div class="junction-top">
+                    <div class="row" style="gap:8px"><span class="junction-id">2</span><div><div class="junction-name">Koyambedu Junction</div><div class="junction-corridor">Corridor B-04 · 8.6 km</div></div></div>
+                    <div class="junction-eta"><strong>7 min</strong><span>away</span></div>
+                  </div>
+                  <div class="junction-meta">
+                    <span class="badge badge-warn" data-clearance-badge>PREPARING</span>
+                    <span class="badge badge-warn" data-signal-badge>AMBER</span>
+                    <span class="signal-light"><i class="r"></i><i class="a on"></i><i class="g"></i></span>
+                  </div>
+                  <div class="junction-foot"><span class="small muted">Medium traffic · officer notified</span><strong class="small" style="color:#b45309" data-clearance-eta>48 sec</strong></div>
+                </div>
+                <div class="junction-card normal">
+                  <div class="junction-top">
+                    <div class="row" style="gap:8px"><span class="junction-id">3</span><div><div class="junction-name">Vadapalani Signal</div><div class="junction-corridor">Corridor C-08 · 12.9 km</div></div></div>
+                    <div class="junction-eta"><strong>11 min</strong><span>away</span></div>
+                  </div>
+                  <div class="junction-meta">
+                    <span class="badge badge-info" data-clearance-badge>NORMAL</span>
+                    <span class="badge badge-ok" data-signal-badge>GREEN</span>
+                    <span class="signal-light"><i class="r"></i><i class="a"></i><i class="g on"></i></span>
+                  </div>
+                  <div class="junction-foot"><span class="small muted">Low traffic · adaptive green</span><strong class="small muted" data-clearance-eta>Auto</strong></div>
+                </div>
+              </div>
+              <div class="note blue mt-16"><span data-icon="info"></span>Simulating clearance marks all remaining junctions as active and updates the live map and ETA across every connected screen.</div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="compass"></span>Route comparison</div><div class="card-sub">Evaluated by LifeLane Flow v2.4</div></div></div>
+              <div class="list">
+                <div class="list-row">
+                  <div class="list-ico green"><span data-icon="check"></span></div>
+                  <div class="list-main grow"><strong>Route A · recommended</strong><span>Poonamallee Rd → Koyambedu → Vadapalani</span></div>
+                  <div style="text-align:right"><strong style="font-size:12px;color:#15803d">14 min</strong><div class="small muted">18.4 km</div></div>
+                </div>
+                <div class="list-row">
+                  <div class="list-ico blue"><span data-icon="route"></span></div>
+                  <div class="list-main grow"><strong>Route B</strong><span>NH 32 → Anna Salai → Greams Rd</span></div>
+                  <div style="text-align:right"><strong style="font-size:12px">22 min</strong><div class="small muted">21.8 km</div></div>
+                </div>
+                <div class="list-row">
+                  <div class="list-ico amber"><span data-icon="route"></span></div>
+                  <div class="list-main grow"><strong>Route C</strong><span>Inner ring → T. Nagar → Greams Rd</span></div>
+                  <div style="text-align:right"><strong style="font-size:12px">26 min</strong><div class="small muted">24.1 km</div></div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between"><span class="small muted">Signals on route</span><strong style="font-size:11px">9</strong></div>
+              <div class="row between mt-16"><span class="small muted">Congestion hotspots</span><strong style="font-size:11px;color:#b45309">1 moderate</strong></div>
+              <div class="row between mt-16"><span class="small muted">Road closures</span><strong style="font-size:11px;color:#15803d">None</strong></div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="sparkles"></span>AI reasoning</div><div class="card-sub">Why Route A wins</div></div><span class="badge badge-violet">AI</span></div>
+              <div class="ai-callout">
+                <div class="ai-ico"><span data-icon="zap"></span></div>
+                <div><strong>Green wave priority</strong><p>Two of three junctions already have active clearance. Route A avoids the Koyambedu flyover closure and keeps the ambulance on the signal-synced corridor.</p></div>
+              </div>
+              <div class="note green mt-16"><span data-icon="checkCircle"></span>Predicted arrival at 10:16 AM · 8 minutes earlier than the standard route.</div>
+              <div class="note amber mt-16"><span data-icon="alert"></span>If Koyambedu clearance exceeds 90 seconds, AI will automatically switch to Route B and re-notify traffic control.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="layers"></span>Route strip</div><div class="card-sub">Origin → destination</div></div></div>
+              <div class="route-strip">
+                <div class="route-item"><span>Start</span><strong>Poonamallee</strong><small>10:02 AM</small></div>
+                <div class="route-item"><span>Junction 1</span><strong class="ok">Anna Nagar</strong><small>3 min</small></div>
+                <div class="route-item"><span>Junction 2</span><strong class="amber">Koyambedu</strong><small>7 min</small></div>
+                <div class="route-item"><span>Junction 3</span><strong class="blue">Vadapalani</strong><small>11 min</small></div>
+                <div class="route-item"><span>Arrival</span><strong class="ok" data-hospital>Apollo Hospital</strong><small>14 min</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

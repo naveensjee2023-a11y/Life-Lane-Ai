@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ambulance Dashboard · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="ambulance" data-role="ambulance">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="emergency-hero">
+          <div class="hero-top">
+            <span class="hero-live" data-hero-live><span class="dot"></span> Live GPS tracking</span>
+            <span class="hero-amb">Ambulance <strong>AMB-104</strong> · Unit 12 · Driver Suresh M.</span>
+          </div>
+          <div class="hero-main">
+            <div class="hero-patient">
+              <h2 data-pt-name>Ravi Kumar</h2>
+              <div class="hero-meta">
+                <span data-pt-meta>45 yrs · Male · O+ · Heart Attack</span>
+              </div>
+              <div class="hero-tags">
+                <span class="hero-tag crit"><span data-icon="siren"></span><span data-pt-priority>Critical</span></span>
+                <span class="hero-tag"><span data-icon="hospital"></span><span data-hospital>Apollo Hospital</span></span>
+                <span class="hero-tag"><span data-icon="route"></span>Route A · AI optimised</span>
+                <span class="hero-tag"><span data-icon="droplet"></span>Blood O+ reserved</span>
+              </div>
+            </div>
+            <div class="hero-eta">
+              <div class="lbl">Estimated arrival</div>
+              <div class="val" data-hero-eta data-eta="840" data-zero-text="ARRIVED">14:00</div>
+              <div class="sub"><strong>18.4 km</strong> remaining · <span data-hospital>Apollo Hospital</span></div>
+            </div>
+          </div>
+          <div class="hero-metrics">
+            <div class="hero-metric"><span>Distance</span><strong>18.4 <small>km</small></strong></div>
+            <div class="hero-metric"><span>Speed</span><strong>72 <small>km/h</small></strong></div>
+            <div class="hero-metric"><span>Traffic</span><strong>Medium</strong></div>
+            <div class="hero-metric"><span>Trip start</span><strong>10:02 <small>AM</small></strong></div>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-on-red solid" data-action="pause-tracking"><span data-icon="pause"></span><span>Pause Tracking</span></button>
+            <button class="btn btn-on-red" data-action="change-hospital"><span data-icon="hospital"></span><span>Change Hospital</span></button>
+            <button class="btn btn-on-red" data-action="send-alert"><span data-icon="radio"></span><span>Send Alert</span></button>
+            <a class="btn btn-on-red" href="route.html"><span data-icon="route"></span><span>View AI Route</span></a>
+            <button class="btn btn-on-red" data-action="end-trip"><span data-icon="x"></span><span>End Trip</span></button>
+          </div>
+        </div>
+
+        <div class="grid g-4 mt-16">
+          <div class="kpi">
+            <div class="kpi-top"><div><div class="kpi-label">Distance left</div><div class="kpi-val">18.4<small>km</small></div></div><div class="kpi-ico blue"><span data-icon="mapPin"></span></div></div>
+            <div class="kpi-foot"><span class="small muted">Poonamallee Rd → Greams Rd</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div><div class="kpi-label">ETA</div><div class="kpi-val">14<small>min</small></div></div><div class="kpi-ico red"><span data-icon="timer"></span></div></div>
+            <div class="kpi-foot"><span class="trend"><span data-icon="arrowDownRight"></span>8 min saved</span><span class="small muted">vs normal route</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div><div class="kpi-label">Current speed</div><div class="kpi-val">72<small>km/h</small></div></div><div class="kpi-ico green"><span data-icon="gauge"></span></div></div>
+            <div class="kpi-foot"><span class="small muted">Within safe corridor limit</span></div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-top"><div><div class="kpi-label">Signals cleared</div><div class="kpi-val">2<small>of 3</small></div></div><div class="kpi-ico amber"><span data-icon="traffic"></span></div></div>
+            <div class="kpi-foot"><span class="small muted">Anna Nagar · Vadapalani</span></div>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt-16">
+          <div class="card map-card">
+            <div class="card-hd">
+              <div>
+                <div class="card-title"><span data-icon="map"></span>Live route map</div>
+                <div class="card-sub">AMB-104 · Poonamallee High Road → Apollo Hospital</div>
+              </div>
+              <span class="badge badge-ok"><span data-icon="wifi"></span>GPS online</span>
+            </div>
+            <div class="map-wrap tall" data-map="ambulance">
+              <div class="map-overlay map-live"><span class="dot"></span> Live GPS · 5s refresh</div>
+              <div class="map-overlay map-next"><span class="ico" data-icon="navigation"></span>Next: <strong>Koyambedu Junction</strong> in <em>7 min</em></div>
+              <div class="map-overlay map-legend">
+                <span><i class="route"></i>AI route</span>
+                <span><i class="clear"></i>Cleared corridor</span>
+                <span><i class="congest"></i>Congestion</span>
+                <span><i class="crit"></i>Ambulance</span>
+              </div>
+              <div class="map-overlay map-scale">1 km</div>
+            </div>
+            <div class="stat-strip" style="border:0;border-top:1px solid var(--line);border-radius:0">
+              <div class="stat-cell"><span>Next junction</span><strong class="blue">Koyambedu</strong><small>7 min · preparing</small></div>
+              <div class="stat-cell"><span>Corridor</span><strong>Route A</strong><small>AI confidence 94%</small></div>
+              <div class="stat-cell"><span>Signals</span><strong class="green">2 / 3</strong><small>cleared ahead</small></div>
+              <div class="stat-cell"><span>Hospital</span><strong class="green">READY</strong><small>92% prepared</small></div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="heart"></span>Patient snapshot</div><div class="card-sub">Live vitals from onboard monitor</div></div>
+                <span class="badge badge-critical">Critical</span>
+              </div>
+              <div class="grid g-4" style="gap:9px">
+                <div class="ready-tile"><div class="ready-ico red"><span data-icon="heart"></span></div><div><span>Heart rate</span><strong>112 bpm</strong><small>Elevated</small></div></div>
+                <div class="ready-tile"><div class="ready-ico amber"><span data-icon="activity"></span></div><div><span>Blood pressure</span><strong>150/95</strong><small>Hypertensive</small></div></div>
+                <div class="ready-tile"><div class="ready-ico blue"><span data-icon="wind"></span></div><div><span>SpO₂</span><strong>94%</strong><small>Monitor closely</small></div></div>
+                <div class="ready-tile"><div class="ready-ico green"><span data-icon="timer"></span></div><div><span>Temp</span><strong>98.6°F</strong><small>Normal</small></div></div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between">
+                <div class="hero-mini grow">
+                  <div class="blood-chip">O+<small>Blood</small></div>
+                  <div><strong style="font-size:12px" data-pt-name>Ravi Kumar</strong><div class="small muted" data-pt-meta>45 yrs · Male · O+ · Heart Attack</div></div>
+                </div>
+                <a class="btn btn-outline btn-sm" href="doctor.html">Clinical view <span data-icon="chevronRight"></span></a>
+              </div>
+              <div class="note red mt-16"><span data-icon="alert"></span>Symptoms: severe chest pain radiating to left arm, shortness of breath, sweating and nausea.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="route"></span>Corridor progress</div><div class="card-sub">Live clearance status</div></div>
+                <a class="card-link" href="route.html">Full route <span data-icon="chevronRight"></span></a>
+              </div>
+              <div class="list">
+                <div class="list-row">
+                  <div class="list-ico green"><span data-icon="traffic"></span></div>
+                  <div class="list-main grow"><strong>Anna Nagar Signal</strong><span>4.2 km · cleared 2 min ago</span></div>
+                  <span class="badge badge-ok">GREEN</span>
+                </div>
+                <div class="list-row">
+                  <div class="list-ico amber"><span data-icon="traffic"></span></div>
+                  <div class="list-main grow"><strong>Koyambedu Junction</strong><span>8.6 km · clearance preparing</span></div>
+                  <span class="badge badge-warn">AMBER</span>
+                </div>
+                <div class="list-row">
+                  <div class="list-ico blue"><span data-icon="traffic"></span></div>
+                  <div class="list-main grow"><strong>Vadapalani Signal</strong><span>12.9 km · adaptive control</span></div>
+                  <span class="badge badge-ok">GREEN</span>
+                </div>
+                <div class="list-row">
+                  <div class="list-ico green"><span data-icon="hospital"></span></div>
+                  <div class="list-main grow"><strong data-hospital>Apollo Hospital</strong><span>18.4 km · ER team standing by</span></div>
+                  <span class="badge badge-ok">READY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g-3 mt-16">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="phone"></span>Quick contact</div><div class="card-sub">One-tap command channels</div></div></div>
+            <div class="list">
+              <div class="list-row"><div class="list-ico red"><span data-icon="hospital"></span></div><div class="list-main grow"><strong>Apollo ER control</strong><span>Dr. Meera · +91 44 2829 0200</span></div><button class="btn btn-soft-red btn-sm" data-action="contact-ambulance">Call</button></div>
+              <div class="list-row"><div class="list-ico amber"><span data-icon="traffic"></span></div><div class="list-main grow"><strong>Traffic control</strong><span>Insp. Ramesh K. · Channel 4</span></div><button class="btn btn-outline btn-sm" data-action="send-alert">Radio</button></div>
+              <div class="list-row"><div class="list-ico blue"><span data-icon="shield"></span></div><div class="list-main grow"><strong>LifeLane command</strong><span>Priority support · 24/7</span></div><button class="btn btn-outline btn-sm" data-action="send-alert">Alert</button></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="activity"></span>Trip notes</div><div class="card-sub">Shared with receiving hospital</div></div></div>
+            <p class="small" style="line-height:1.7">Known hypertension. No known drug allergies. Family history of cardiac disease. On aspirin 75mg daily. Patient conscious and responsive; oxygen support at 4L/min started at 10:05.</p>
+            <div class="divider"></div>
+            <div class="row between"><span class="small muted">Attendant</span><strong style="font-size:11px">Spouse · 98400 22119</strong></div>
+            <div class="row between mt-16"><span class="small muted">Insurance</span><strong style="font-size:11px">Star Health · Cashless</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="layers"></span>AI assistance</div><div class="card-sub">Live recommendations</div></div><span class="badge badge-violet">AI</span></div>
+            <div class="ai-callout">
+              <div class="ai-ico"><span data-icon="sparkles"></span></div>
+              <div><strong>Hold Route A</strong><p>Koyambedu clearance is 48 seconds behind schedule. AI recommends maintaining speed through the green wave instead of rerouting.</p></div>
+            </div>
+            <div class="note blue mt-16"><span data-icon="info"></span>Switch to Route B only if Koyambedu signal is not cleared within 90 seconds.</div>
+            <button class="btn btn-soft-blue btn-block mt-16" data-action="send-alert"><span data-icon="send"></span>Broadcast status to all teams</button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

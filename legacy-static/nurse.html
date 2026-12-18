@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nurse Station · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="nurse" data-role="nurse">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="nurse"></span> Nurse station</div>
+            <h1>Cardiac Bay 2 · preparation</h1>
+            <p>Complete the bay checklist before AMB-104 arrives. Progress is shared live with the ER team and hospital command.</p>
+          </div>
+          <div class="page-actions">
+            <span class="badge badge-critical"><span data-icon="siren"></span>ETA 14 min</span>
+            <a class="btn btn-outline" href="hospital.html"><span data-icon="hospital"></span>Hospital command</a>
+            <button class="btn btn-success" data-action="patient-arrived"><span data-icon="checkCircle"></span>Patient arrived</button>
+          </div>
+        </div>
+
+        <div class="grid g-4">
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Checklist</div><div class="kpi-val" data-prep-count>3 of 5 complete</div></div><div class="kpi-ico green"><span data-icon="checkCircle"></span></div></div><div class="kpi-foot"><span class="small muted">Cardiac Bay 2</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Bay readiness</div><div class="kpi-val" data-prep-pct>60%</div></div><div class="kpi-ico amber"><span data-icon="gauge"></span></div></div><div class="kpi-foot"><div class="progress" style="width:100%"><i style="width:60%" data-prep-bar></i></div></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Patient</div><div class="kpi-val" style="font-size:18px" data-pt-name>Ravi Kumar</div></div><div class="kpi-ico red"><span data-icon="heart"></span></div></div><div class="kpi-foot"><span class="small muted" data-pt-meta>45 yrs · Male · O+ · Heart Attack</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">ETA</div><div class="kpi-val">14<small>min</small></div></div><div class="kpi-ico blue"><span data-icon="timer"></span></div></div><div class="kpi-foot"><span class="small muted">AMB-104 en route</span></div></div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="grid-template-columns:1.4fr 1fr;align-items:start">
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="checkCircle"></span>Bay preparation checklist</div><div class="card-sub">Tap an item to mark it complete</div></div>
+                <span class="badge badge-warn">In progress</span>
+              </div>
+              <div class="check-list">
+                <div class="check-item done" data-check="1"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Bay cleaned and decontaminated</strong><span>Cardiac Bay 2 · 10:04 AM</span></div><span class="check-tag">Done</span></div>
+                <div class="check-item done" data-check="1"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Cardiac monitor and defibrillator</strong><span>Self-test passed · pads attached</span></div><span class="check-tag">Done</span></div>
+                <div class="check-item done" data-check="1"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Oxygen and suction ready</strong><span>O₂ at 4L/min · suction tested</span></div><span class="check-tag">Done</span></div>
+                <div class="check-item" data-check="1"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>IV access and medication tray</strong><span>Dual antiplatelet therapy prepared</span></div><span class="check-tag">Pending</span></div>
+                <div class="check-item" data-check="1"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Handover forms and wristband</strong><span>Patient ID and consent forms</span></div><span class="check-tag">Pending</span></div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between wrap">
+                <span class="small muted">Assigning nurse: Priya S. · ER shift 08:00–20:00</span>
+                <button class="btn btn-soft-blue btn-sm" data-action="contact-ambulance"><span data-icon="radio"></span>Radio AMB-104</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="activity"></span>Patient vitals</div><div class="card-sub">Streamed from ambulance monitor</div></div><span class="badge badge-critical">Live</span></div>
+              <div class="grid g-4" style="gap:9px">
+                <div class="ready-tile"><div class="ready-ico red"><span data-icon="heart"></span></div><div><span>HR</span><strong>112 bpm</strong><small>tachycardic</small></div></div>
+                <div class="ready-tile"><div class="ready-ico amber"><span data-icon="activity"></span></div><div><span>BP</span><strong>150/95</strong><small>elevated</small></div></div>
+                <div class="ready-tile"><div class="ready-ico blue"><span data-icon="wind"></span></div><div><span>SpO₂</span><strong>94%</strong><small>on 4L O₂</small></div></div>
+                <div class="ready-tile"><div class="ready-ico green"><span data-icon="timer"></span></div><div><span>Temp</span><strong>98.6°F</strong><small>normal</small></div></div>
+              </div>
+              <div class="note red mt-16"><span data-icon="alert"></span>Suspected inferior STEMI. Cath lab activated; Dr. Arjun accepting case. Keep patient on continuous cardiac monitoring.</div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="bed"></span>Cardiac Bay 2</div><div class="card-sub">Apollo Hospital · ER ground floor</div></div><span class="badge badge-ok">Reserved</span></div>
+              <div class="list">
+                <div class="list-row"><div class="list-ico green"><span data-icon="bed"></span></div><div class="list-main grow"><strong>Bay status</strong><span>Reserved for EMG-2026-1042</span></div><span class="badge badge-ok">Ready</span></div>
+                <div class="list-row"><div class="list-ico green"><span data-icon="heart"></span></div><div class="list-main grow"><strong>Cardiac monitor</strong><span>12-lead ECG · defibrillator</span></div><span class="badge badge-ok">Tested</span></div>
+                <div class="list-row"><div class="list-ico blue"><span data-icon="wind"></span></div><div class="list-main grow"><strong>Oxygen supply</strong><span>Central line · 4L/min</span></div><span class="badge badge-ok">Online</span></div>
+                <div class="list-row"><div class="list-ico amber"><span data-icon="droplet"></span></div><div class="list-main grow"><strong>Blood O+</strong><span>4 units · cross-matched</span></div><span class="badge badge-ok">Reserved</span></div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between"><span class="small muted">Lead doctor</span><strong style="font-size:11px">Dr. Arjun</strong></div>
+              <div class="row between mt-16"><span class="small muted">Anaesthetist</span><strong style="font-size:11px">Dr. Ravi K.</strong></div>
+              <div class="row between mt-16"><span class="small muted">Cath lab</span><strong style="font-size:11px">Lab 2 · standby</strong></div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="file"></span>Handover notes</div><div class="card-sub">From paramedic Suresh M.</div></div></div>
+              <p class="small" style="line-height:1.7">Patient conscious and responsive on arrival at scene. Oxygen 4L/min started at 10:05. Aspirin 300mg administered at 10:07. Two IV lines secured. ECG transmitted to Apollo cath lab at 10:09.</p>
+              <div class="divider"></div>
+              <div class="row between"><span class="small muted">Allergies</span><strong style="font-size:11px;color:#15803d">None known</strong></div>
+              <div class="row between mt-16"><span class="small muted">Attendant</span><strong style="font-size:11px">Spouse · 98400 22119</strong></div>
+              <button class="btn btn-success btn-block mt-16" data-action="patient-arrived"><span data-icon="checkCircle"></span>Confirm patient arrival</button>
+              <div class="form-note"><span data-icon="info"></span>Confirming arrival closes the emergency trip and alerts the doctor, hospital command and timeline.</div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

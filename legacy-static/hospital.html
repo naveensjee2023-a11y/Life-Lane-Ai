@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Command · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="hospital" data-role="hospital">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="hospital"></span> Hospital command</div>
+            <h1>Apollo Hospital · incoming critical patient</h1>
+            <p>AMB-104 is 14 minutes out with a 45-year-old cardiac patient. Confirm readiness, reserve resources and brief the receiving team.</p>
+          </div>
+          <div class="page-actions">
+            <span class="badge badge-critical"><span data-icon="siren"></span>Critical inbound</span>
+            <a class="btn btn-outline" href="nurse.html"><span data-icon="nurse"></span>Nurse station</a>
+            <a class="btn btn-outline" href="doctor.html"><span data-icon="stethoscope"></span>Doctor console</a>
+          </div>
+        </div>
+
+        <div class="grid g-3" style="grid-template-columns:1.05fr 1.4fr 1fr;align-items:start">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="gauge"></span>Readiness</div><div class="card-sub">ER preparation score</div></div><span class="badge badge-ok">READY</span></div>
+            <div class="ring-wrap">
+              <div class="ring">
+                <svg viewBox="0 0 100 100">
+                  <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#0d9488"/></linearGradient></defs>
+                  <circle class="ring-bg" cx="50" cy="50" r="40"/>
+                  <circle class="ring-bar" cx="50" cy="50" r="40" stroke-dasharray="251.2" stroke-dashoffset="20"/>
+                </svg>
+                <div class="ring-center"><strong data-ready-pct>92%</strong><span>ready</span></div>
+              </div>
+              <div>
+                <strong style="font-size:13px" data-ready-label>HOSPITAL READY — 92%</strong>
+                <div class="small muted" style="margin-top:4px">4 preparation items complete</div>
+                <div class="progress mt-16"><i style="width:92%" data-ready-bar></i></div>
+                <div class="small muted mt-16">Last updated 10:12 AM · Dr. Meera N.</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="row between"><span class="small muted">ETA countdown</span><strong style="font-family:var(--mono);font-size:18px" data-eta="840">14:00</strong></div>
+            <div class="note amber mt-16"><span data-icon="alert"></span>Cardiac cath team must be scrubbed and ready before arrival.</div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="ambulance"></span>Incoming patient</div><div class="card-sub">AMB-104 · Unit 12 · Suresh M.</div></div><span class="badge badge-critical" data-pt-priority>Critical</span></div>
+            <div class="hero-mini">
+              <div class="blood-chip">O+<small>Blood</small></div>
+              <div class="grow">
+                <strong style="font-size:16px" data-pt-name>Ravi Kumar</strong>
+                <div class="small muted" data-pt-meta>45 yrs · Male · O+ · Heart Attack</div>
+              </div>
+              <span class="badge badge-critical">EMG-2026-1042</span>
+            </div>
+            <div class="grid g-4 mt-16" style="gap:8px">
+              <div class="ready-tile"><div class="ready-ico red"><span data-icon="heart"></span></div><div><span>HR</span><strong>112 bpm</strong><small>high</small></div></div>
+              <div class="ready-tile"><div class="ready-ico amber"><span data-icon="activity"></span></div><div><span>BP</span><strong>150/95</strong><small>high</small></div></div>
+              <div class="ready-tile"><div class="ready-ico blue"><span data-icon="wind"></span></div><div><span>SpO₂</span><strong>94%</strong><small>watch</small></div></div>
+              <div class="ready-tile"><div class="ready-ico green"><span data-icon="timer"></span></div><div><span>Temp</span><strong>98.6°F</strong><small>normal</small></div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="row between"><span class="small muted">Destination</span><strong style="font-size:11px" data-hospital>Apollo Hospital</strong></div>
+            <div class="row between mt-16"><span class="small muted">Assigned doctor</span><strong style="font-size:11px">Dr. Arjun · Cardiologist</strong></div>
+            <div class="row between mt-16"><span class="small muted">Assigned nurse</span><strong style="font-size:11px">Priya S. · Cardiac Bay 2</strong></div>
+            <div class="row between mt-16"><span class="small muted">Distance / ETA</span><strong style="font-size:11px">18.4 km · 14 min</strong></div>
+            <a class="btn btn-outline btn-block mt-16" href="timeline.html"><span data-icon="activity"></span>Open emergency timeline</a>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="checkCircle"></span>Preparation checklist</div><div class="card-sub">Confirm before handover</div></div></div>
+            <div class="check-list">
+              <div class="check-item done prep-step"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Cardiac Bay 2 reserved</strong><span>ER bay cleaned and equipped</span></div><span class="check-tag">Done</span></div>
+              <div class="check-item done prep-step"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>ICU Bed 07 ready</strong><span>Ventilator and monitor online</span></div><span class="check-tag">Done</span></div>
+              <div class="check-item done prep-step"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>O+ blood reserved</strong><span>4 units cross-matched</span></div><span class="check-tag">Done</span></div>
+              <div class="check-item done prep-step"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Cath lab team alerted</strong><span>Dr. Arjun + 3 technicians</span></div><span class="check-tag">Done</span></div>
+              <div class="check-item prep-step"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Handover form printed</strong><span>Pending ER desk confirmation</span></div><span class="check-tag">Hold</span></div>
+            </div>
+            <button class="btn btn-success btn-block mt-16" data-action="confirm-preparations"><span data-icon="checkCircle"></span>Confirm all preparations</button>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="align-items:start">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="layers"></span>Resource availability</div><div class="card-sub">Apollo Hospital · live</div></div><a class="card-link" href="resources.html">Manage <span data-icon="chevronRight"></span></a></div>
+            <div class="grid g-3" style="gap:9px">
+              <div class="ready-tile"><div class="ready-ico green"><span data-icon="bed"></span></div><div><span>ICU beds</span><strong>3 available</strong><small>of 24</small></div></div>
+              <div class="ready-tile"><div class="ready-ico green"><span data-icon="wind"></span></div><div><span>Ventilators</span><strong>4 available</strong><small>of 18</small></div></div>
+              <div class="ready-tile"><div class="ready-ico green"><span data-icon="droplet"></span></div><div><span>Blood O+</span><strong>4 units</strong><small>reserved</small></div></div>
+              <div class="ready-tile"><div class="ready-ico green"><span data-icon="activity"></span></div><div><span>OT rooms</span><strong>2 free</strong><small>cardiac ready</small></div></div>
+              <div class="ready-tile"><div class="ready-ico amber"><span data-icon="users"></span></div><div><span>ER doctors</span><strong>18 / 22</strong><small>on shift</small></div></div>
+              <div class="ready-tile"><div class="ready-ico amber"><span data-icon="nurse"></span></div><div><span>Nurses</span><strong>41 / 48</strong><small>on shift</small></div></div>
+            </div>
+            <div class="divider"></div>
+            <div class="hbar-row"><span class="small">ICU occupancy</span><div class="hbar-track"><div class="hbar-fill amber" style="width:78%"></div></div><span class="hbar-val">78%</span></div>
+            <div class="hbar-row"><span class="small">ER capacity</span><div class="hbar-track"><div class="hbar-fill green" style="width:54%"></div></div><span class="hbar-val">54%</span></div>
+            <div class="hbar-row"><span class="small">Cath lab load</span><div class="hbar-track"><div class="hbar-fill red" style="width:86%"></div></div><span class="hbar-val">86%</span></div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="users"></span>Care team</div><div class="card-sub">Assigned to EMG-2026-1042</div></div><span class="badge badge-ok">Confirmed</span></div>
+            <div class="list">
+              <div class="list-row"><div class="avatar-sm">DA</div><div class="list-main grow"><strong>Dr. Arjun</strong><span>Cardiologist · lead physician · cath lab</span></div><span class="badge badge-ok">Accepted</span></div>
+              <div class="list-row"><div class="avatar-sm" style="background:#f5f3ff;color:#7c3aed;border-color:#e6dbff">PS</div><div class="list-main grow"><strong>Priya S.</strong><span>Emergency nurse · Cardiac Bay 2</span></div><span class="badge badge-ok">Assigned</span></div>
+              <div class="list-row"><div class="avatar-sm" style="background:#ecfeff;color:#0e7490;border-color:#cffafe">RK</div><div class="list-main grow"><strong>Dr. Ravi K.</strong><span>Anaesthetist · standby</span></div><span class="badge badge-info">On call</span></div>
+              <div class="list-row"><div class="avatar-sm" style="background:#fff7ed;color:#c2410c;border-color:#ffedd5">MT</div><div class="list-main grow"><strong>Cath team</strong><span>3 technicians · lab 2</span></div><span class="badge badge-ok">Ready</span></div>
+            </div>
+            <div class="note blue mt-16"><span data-icon="radio"></span>Radio channel 4 is open with AMB-104. Handover briefing scheduled on arrival.</div>
+            <a class="btn btn-primary btn-block mt-16" href="doctor.html"><span data-icon="stethoscope"></span>Open doctor console</a>
+          </div>
+        </div>
+
+        <div class="card mt-16">
+          <div class="card-hd"><div><div class="card-title"><span data-icon="activity"></span>Handover timeline</div><div class="card-sub">What happens when AMB-104 arrives</div></div></div>
+          <div class="timeline">
+            <div class="tl-item done"><div class="tl-time">10:02</div><div class="tl-rail"><div class="tl-dot"><span data-icon="siren"></span></div></div><div class="tl-body"><h4>Patient handed to ambulance</h4><p>AMB-104 departs Poonamallee with Ravi Kumar.</p></div></div>
+            <div class="tl-item done"><div class="tl-time">10:08</div><div class="tl-rail"><div class="tl-dot"><span data-icon="hospital"></span></div></div><div class="tl-body"><h4>Hospital notified</h4><p>Apollo ER receives patient details and resource request.</p></div></div>
+            <div class="tl-item current"><div class="tl-time">10:16</div><div class="tl-rail"><div class="tl-dot"><span data-icon="bed"></span></div></div><div class="tl-body"><h4>Bay and team ready</h4><p>Cardiac Bay 2 prepared; cath team scrubbing in.</p></div></div>
+            <div class="tl-item future"><div class="tl-time">10:27</div><div class="tl-rail"><div class="tl-dot"><span data-icon="checkCircle"></span></div></div><div class="tl-body"><h4>Patient arrival &amp; handover</h4><p>ER takes over; emergency record closed.</p></div></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

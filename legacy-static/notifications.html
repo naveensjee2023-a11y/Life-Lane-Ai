@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notification Center · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="notifications" data-role="admin">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="bell"></span> Command &amp; coordination</div>
+            <h1>Notification center</h1>
+            <p>Every dispatch, traffic clearance and hospital alert in one place. Click an alert to mark it as read.</p>
+          </div>
+          <div class="page-actions">
+            <div class="row" style="gap:8px">
+              <span class="badge badge-info" data-notif-count>12 alerts</span>
+              <span class="badge badge-critical" data-notif-unread>6 unread</span>
+            </div>
+            <button class="btn btn-outline" data-action="mark-all-read"><span data-icon="check"></span>Mark all read</button>
+          </div>
+        </div>
+
+        <div class="grid g-3" style="grid-template-columns:1.55fr 1fr;align-items:start">
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="filter"></span>Alert stream</div><div class="card-sub">Filter by source or unread status</div></div>
+              </div>
+              <div class="table-toolbar" style="padding-top:0">
+                <div class="notif-filter">
+                  <button class="filter-chip active" data-filter="all">All alerts</button>
+                  <button class="filter-chip" data-filter="ambulance">Ambulance</button>
+                  <button class="filter-chip" data-filter="traffic">Traffic</button>
+                  <button class="filter-chip" data-filter="hospital">Hospital</button>
+                  <button class="filter-chip" data-filter="clinical">Clinical</button>
+                  <button class="filter-chip" data-filter="system">System</button>
+                  <button class="filter-chip" data-filter="unread">Unread</button>
+                </div>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="settings"></span>Alert preferences</div><div class="card-sub">Demo routing rules</div></div></div>
+              <div class="list">
+                <div class="list-row"><div class="list-ico red"><span data-icon="siren"></span></div><div class="list-main grow"><strong>Critical emergencies</strong><span>Push · SMS · radio · all roles</span></div><span class="badge badge-ok">On</span></div>
+                <div class="list-row"><div class="list-ico amber"><span data-icon="traffic"></span></div><div class="list-main grow"><strong>Traffic clearance</strong><span>Push to driver and traffic officer</span></div><span class="badge badge-ok">On</span></div>
+                <div class="list-row"><div class="list-ico blue"><span data-icon="hospital"></span></div><div class="list-main grow"><strong>Hospital capacity</strong><span>Daily digest · 08:00</span></div><span class="badge badge-ok">On</span></div>
+                <div class="list-row"><div class="list-ico green"><span data-icon="checkCircle"></span></div><div class="list-main grow"><strong>Completion summaries</strong><span>Email to hospital administrator</span></div><span class="badge badge-medium">Muted</span></div>
+                <div class="list-row"><div class="list-ico violet"><span data-icon="sparkles"></span></div><div class="list-main grow"><strong>AI recommendations</strong><span>In-app · command center only</span></div><span class="badge badge-ok">On</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="radio"></span>Delivery channels</div><div class="card-sub">Simulated integrations</div></div></div>
+              <div class="stat-strip" style="grid-template-columns:1fr 1fr">
+                <div class="stat-cell"><span>Push</span><strong class="green">Online</strong><small>12 devices</small></div>
+                <div class="stat-cell"><span>SMS</span><strong class="green">Online</strong><small>96% delivered</small></div>
+                <div class="stat-cell"><span>Radio bridge</span><strong class="green">Online</strong><small>Channel 4</small></div>
+                <div class="stat-cell"><span>Email</span><strong class="blue">Queued</strong><small>3 pending</small></div>
+              </div>
+              <div class="note blue mt-16"><span data-icon="info"></span>Alert preferences are part of the prototype and do not persist after a demo reset.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="clock"></span>Escalation policy</div><div class="card-sub">Critical alert timeline</div></div></div>
+              <div class="timeline">
+                <div class="tl-item done"><div class="tl-time">T+0</div><div class="tl-rail"><div class="tl-dot"><span data-icon="bell"></span></div></div><div class="tl-body"><h4>Initial alert</h4><p>Push + in-app notification to all assigned roles.</p></div></div>
+                <div class="tl-item current"><div class="tl-time">T+60s</div><div class="tl-rail"><div class="tl-dot"><span data-icon="phone"></span></div></div><div class="tl-body"><h4>Radio escalation</h4><p>Open radio channel if alert is unacknowledged.</p></div></div>
+                <div class="tl-item future"><div class="tl-time">T+3m</div><div class="tl-rail"><div class="tl-dot"><span data-icon="alert"></span></div></div><div class="tl-body"><h4>Command escalation</h4><p>Notify LifeLane command and hospital administrator.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

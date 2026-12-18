@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="login">
+  <div class="auth">
+    <div class="auth-visual">
+      <div class="auth-brand">
+        <div class="brand-mark"><span data-icon="activity"></span></div>
+        <div>
+          <strong>LifeLane <em>AI</em></strong>
+          <small>Emergency Response Grid</small>
+        </div>
+      </div>
+
+      <div class="auth-copy">
+        <span class="tag"><span data-icon="zap"></span> AI-powered emergency mobility</span>
+        <h1>Every second<br>saves a <span>life.</span></h1>
+        <p>LifeLane AI coordinates ambulances, traffic signals and hospitals in real time — clearing the fastest corridor for critical patients before they arrive.</p>
+      </div>
+
+      <div class="auth-ecg">
+        <svg viewBox="0 0 620 58" preserveAspectRatio="none" aria-hidden="true">
+          <path class="line" d="M0 30 H70 l12-2 10-20 12 38 12-32 10 16 12-2 H250 l14-2 10-18 12 34 12-30 10 14 12-2 H430 l14-2 10-20 12 38 12-32 10 16 12-2 H620"/>
+        </svg>
+      </div>
+
+      <div class="auth-features">
+        <div class="auth-feature"><span data-icon="route"></span><strong>AI routing</strong><span>Predictive corridors that skip congestion.</span></div>
+        <div class="auth-feature"><span data-icon="traffic"></span><strong>Signal priority</strong><span>Green corridors synced with every junction.</span></div>
+        <div class="auth-feature"><span data-icon="hospital"></span><strong>Hospital sync</strong><span>ER, ICU and specialists ready on arrival.</span></div>
+      </div>
+
+      <div class="auth-stats">
+        <div><strong>31.8<em>%</em></strong><span>Faster response</span></div>
+        <div><strong>146</strong><span>Signals connected</span></div>
+        <div><strong>18</strong><span>Hospitals online</span></div>
+      </div>
+
+      <div class="auth-foot">
+        <span><span class="dot"></span> All systems operational</span>
+        <span>Chennai Emergency Grid · Demo</span>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="eyebrow"><span data-icon="shield"></span> Secure access</div>
+        <h2>Welcome back</h2>
+        <p>Sign in to the LifeLane command network. Choose a demo role to explore that workspace.</p>
+
+        <div class="auth-role-label"><span>Sign in as</span><span class="hint">Demo roles</span></div>
+        <div class="role-grid">
+          <button type="button" class="role-opt" data-role="ambulance"><span data-icon="ambulance"></span><span>Driver</span></button>
+          <button type="button" class="role-opt" data-role="traffic"><span data-icon="traffic"></span><span>Traffic</span></button>
+          <button type="button" class="role-opt" data-role="hospital"><span data-icon="hospital"></span><span>Hospital</span></button>
+          <button type="button" class="role-opt" data-role="doctor"><span data-icon="stethoscope"></span><span>Doctor</span></button>
+          <button type="button" class="role-opt" data-role="nurse"><span data-icon="nurse"></span><span>Nurse</span></button>
+          <button type="button" class="role-opt" data-role="admin"><span data-icon="shield"></span><span>Admin</span></button>
+        </div>
+
+        <form id="loginForm" class="auth-form" autocomplete="off">
+          <div class="field">
+            <label for="loginEmail">Work email</label>
+            <div class="input-icon">
+              <span data-icon="mail"></span>
+              <input class="input" id="loginEmail" type="email" value="driver@lifelane.ai" placeholder="you@lifelane.ai" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="input-icon">
+              <span data-icon="lock"></span>
+              <input class="input" id="loginPassword" type="password" value="demo1234" placeholder="Enter password" required>
+            </div>
+          </div>
+          <div class="auth-row">
+            <label class="checkbox"><input type="checkbox" checked> Keep me signed in</label>
+            <button type="button" class="auth-link" id="forgotPassword">Forgot password?</button>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginSubmit">
+            <span data-icon="arrowRight"></span><span>Enter command center</span>
+          </button>
+        </form>
+
+        <div class="auth-divider">or continue as</div>
+        <button type="button" class="btn btn-outline btn-block" id="demoAdmin">
+          <span data-icon="dashboard"></span><span>Admin demo workspace</span>
+        </button>
+
+        <p class="form-note"><span data-icon="info"></span> This is an academic prototype. All GPS, traffic and hospital data is simulated.</p>
+        <div class="auth-foot">
+          <span>LifeLane AI · v2.4</span>
+          <span>Chennai, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

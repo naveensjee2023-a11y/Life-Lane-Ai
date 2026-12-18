@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Emergency · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="start" data-role="ambulance">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow danger"><span data-icon="siren"></span> Field operations</div>
+            <h1>Start a new emergency</h1>
+            <p>Capture the patient and incident details once. LifeLane AI instantly routes the nearest unit, clears signals and prepares the receiving hospital.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="ambulance.html"><span data-icon="chevronLeft"></span>Back to dashboard</a>
+            <span class="badge badge-ok"><span data-icon="wifi"></span>GPS online</span>
+          </div>
+        </div>
+
+        <div class="grid g-2" style="grid-template-columns:1.5fr 1fr;align-items:start">
+          <div class="card">
+            <div class="card-hd">
+              <div><div class="card-title"><span data-icon="file"></span>Patient & incident details</div><div class="card-sub">All fields marked required are needed to dispatch.</div></div>
+              <span class="badge badge-critical">New trip</span>
+            </div>
+            <form id="startEmergencyForm">
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="ptName">Patient name <span class="req">*</span></label>
+                  <div class="input-icon"><span data-icon="user"></span><input class="input" id="ptName" name="name" value="Ravi Kumar" placeholder="Full name" required></div>
+                </div>
+                <div class="field">
+                  <label for="ptAge">Age</label>
+                  <input class="input" id="ptAge" name="age" type="number" min="0" max="120" value="45">
+                </div>
+                <div class="field">
+                  <label for="ptGender">Gender</label>
+                  <select class="select" id="ptGender" name="gender">
+                    <option>Male</option><option>Female</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ptBlood">Blood group</label>
+                  <select class="select" id="ptBlood" name="blood">
+                    <option>O+</option><option>O−</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>AB+</option><option>AB−</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ptType">Emergency type</label>
+                  <select class="select" id="ptType" name="type">
+                    <option>Heart Attack</option><option>Stroke</option><option>Accident</option><option>Trauma</option><option>Respiratory</option><option>Other</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label for="pickup">Pickup location <span class="req">*</span></label>
+                  <div class="input-icon"><span data-icon="mapPin"></span><input class="input" id="pickup" name="pickup" value="Poonamallee High Road, Chennai" placeholder="Street, landmark, city" required></div>
+                </div>
+                <div class="field full">
+                  <label>Severity <span class="req">*</span></label>
+                  <div class="severity" style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+                    <button type="button" class="sev-btn active" data-sev="critical">Critical<span>Immediate</span></button>
+                    <button type="button" class="sev-btn" data-sev="high">High<span>Urgent</span></button>
+                    <button type="button" class="sev-btn" data-sev="medium">Medium<span>Stable</span></button>
+                    <button type="button" class="sev-btn" data-sev="low">Low<span>Non-urgent</span></button>
+                  </div>
+                </div>
+                <div class="field full">
+                  <label for="symptoms">Symptoms / mechanism of injury</label>
+                  <textarea class="textarea" id="symptoms" name="symptoms" rows="3">Severe chest pain radiating to the left arm, shortness of breath, sweating and nausea. Patient is conscious and responsive.</textarea>
+                </div>
+                <div class="field full">
+                  <label for="notes">Medical notes for hospital</label>
+                  <textarea class="textarea" id="notes" name="notes" rows="2">Known hypertension. No known drug allergies. On aspirin 75mg daily.</textarea>
+                </div>
+                <div class="field full">
+                  <label for="hospitalSel">Destination hospital</label>
+                  <select class="select" id="hospitalSel" name="hospital">
+                    <option>Apollo Hospital</option><option>MIOT International</option><option>Kauvery Hospital</option><option>Fortis Malar</option>
+                  </select>
+                  <div class="hint">Apollo Hospital is recommended · 18.4 km · 92% ready · cardiac cath lab available.</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between wrap">
+                <div class="row" style="gap:8px">
+                  <button type="submit" class="btn btn-emergency"><span data-icon="siren"></span>Start emergency &amp; dispatch</button>
+                  <a class="btn btn-outline" href="ambulance.html">Cancel</a>
+                </div>
+                <span class="small muted">Auto-notifies traffic control and hospital</span>
+              </div>
+            </form>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="sparkles"></span>AI dispatch summary</div><div class="card-sub">Updates as you edit the form</div></div>
+                <span class="badge badge-violet">AI</span>
+              </div>
+              <div class="hero-mini">
+                <div class="blood-chip">O+<small>Blood</small></div>
+                <div class="grow">
+                  <strong style="font-size:14px" data-summary-name>Ravi Kumar</strong>
+                  <div class="small muted">Heart Attack · 45 yrs · Male</div>
+                </div>
+                <span class="badge badge-critical" data-summary-severity>Critical</span>
+              </div>
+              <div class="stat-strip mt-16" style="grid-template-columns:1fr 1fr">
+                <div class="stat-cell"><span>Nearest unit</span><strong>AMB-104</strong><small>2.1 km away</small></div>
+                <div class="stat-cell"><span>Predicted ETA</span><strong class="red" data-summary-eta>14 min</strong><small>AI optimised</small></div>
+                <div class="stat-cell"><span>Destination</span><strong class="blue" data-summary-hospital>Apollo Hospital</strong><small>92% ready</small></div>
+                <div class="stat-cell"><span>Corridor</span><strong>Route A</strong><small>3 junctions</small></div>
+              </div>
+              <div class="divider"></div>
+              <div class="check-list">
+                <div class="check-item done"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Ambulance availability</strong><span>AMB-104 · advanced cardiac life support</span></div><span class="check-tag">OK</span></div>
+                <div class="check-item done"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Traffic grid sync</strong><span>146 signals online · corridor A-12 ready</span></div><span class="check-tag">OK</span></div>
+                <div class="check-item done"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Hospital capability</strong><span>Cardiac cath lab · ICU 3 beds</span></div><span class="check-tag">OK</span></div>
+                <div class="check-item"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Blood availability</strong><span>O+ · 4 units reserved</span></div><span class="check-tag">Hold</span></div>
+              </div>
+              <div class="note amber mt-16"><span data-icon="alert"></span>Starting the trip will instantly broadcast patient details to Apollo ER and switch junction 1 to priority mode.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="clock"></span>Recent templates</div><div class="card-sub">Use a prior incident as a starting point</div></div></div>
+              <div class="list">
+                <div class="list-row"><div class="list-ico red"><span data-icon="heart"></span></div><div class="list-main grow"><strong>Cardiac emergency</strong><span>Heart attack protocol · 12 trips today</span></div><span class="badge badge-outline">Use</span></div>
+                <div class="list-row"><div class="list-ico amber"><span data-icon="activity"></span></div><div class="list-main grow"><strong>Road accident</strong><span>Trauma + police notification</span></div><span class="badge badge-outline">Use</span></div>
+                <div class="list-row"><div class="list-ico blue"><span data-icon="wind"></span></div><div class="list-main grow"><strong>Respiratory distress</strong><span>Oxygen + ventilator check</span></div><span class="badge badge-outline">Use</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

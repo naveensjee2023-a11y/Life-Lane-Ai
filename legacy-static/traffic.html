@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Control · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="traffic" data-role="traffic">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="traffic"></span> Traffic control</div>
+            <h1>Signal priority &amp; corridor command</h1>
+            <p>Hold traffic at Anna Nagar Signal and keep the green wave open for AMB-104. All actions are logged to the emergency record.</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="route.html"><span data-icon="route"></span>Route plan</a>
+            <button class="btn btn-success" data-action="activate-priority"><span data-icon="traffic"></span>Activate priority</button>
+            <button class="btn btn-outline" data-action="cancel-priority"><span data-icon="x"></span>Cancel priority</button>
+          </div>
+        </div>
+
+        <div class="grid g-4">
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Active corridor</div><div class="kpi-val">A-12</div></div><div class="kpi-ico green"><span data-icon="route"></span></div></div><div class="kpi-foot"><span class="badge badge-ok">ACTIVE</span><span class="small muted">Anna Nagar</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Priority signal</div><div class="kpi-val">GREEN</div></div><div class="kpi-ico green"><span data-icon="traffic"></span></div></div><div class="kpi-foot"><span class="small muted">Held for AMB-104</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Avg hold time</div><div class="kpi-val">42<small>sec</small></div></div><div class="kpi-ico amber"><span data-icon="timer"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowDownRight"></span>18% faster</span><span class="small muted">today</span></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Signals online</div><div class="kpi-val">142<small>/ 146</small></div></div><div class="kpi-ico blue"><span data-icon="wifi"></span></div></div><div class="kpi-foot"><span class="small muted">4 on manual control</span></div></div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="grid-template-columns:1fr 1.5fr;align-items:start">
+          <div class="stack">
+            <div class="card" data-signal-panel>
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="traffic"></span>Anna Nagar Signal</div><div class="card-sub">Junction 1 · Corridor A-12 · 4.2 km away</div></div>
+                <span class="badge badge-ok" data-priority-badge>PRIORITY ACTIVE</span>
+              </div>
+              <div class="row" style="gap:22px;align-items:center">
+                <div class="signal-light big"><i class="r"></i><i class="a"></i><i class="g on"></i></div>
+                <div class="grow">
+                  <div class="eyebrow danger" style="margin-bottom:6px" data-signal-action>PRIORITY SIGNAL ACTIVATED</div>
+                  <div style="font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1" data-signal-state>GREEN</div>
+                  <div class="small muted mt-16">Lane 2 (ambulance approach) held green since 10:09 AM. Cross traffic on Lane 4 is queued and being released in phases.</div>
+                </div>
+              </div>
+              <div class="stat-strip mt-16" style="grid-template-columns:1fr 1fr">
+                <div class="stat-cell"><span>Manual mode</span><strong class="green" data-priority-action>PRIORITY ACTIVE</strong><small>officer override</small></div>
+                <div class="stat-cell"><span>Queue length</span><strong>180 m</strong><small>cross corridor</small></div>
+                <div class="stat-cell"><span>Time saved</span><strong class="green">3m 12s</strong><small>for AMB-104</small></div>
+                <div class="stat-cell"><span>Next release</span><strong>00:42</strong><small>auto phase</small></div>
+              </div>
+              <div class="divider"></div>
+              <div class="row between wrap">
+                <span class="small muted">Officer: Insp. Ramesh K. · Chennai Traffic HQ</span>
+                <button class="btn btn-soft-red btn-sm" data-action="send-alert"><span data-icon="radio"></span>Broadcast</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="alert"></span>Live alerts</div><div class="card-sub">Traffic control notifications</div></div><span class="badge badge-critical">2 new</span></div>
+              <div class="list">
+                <div class="list-row"><div class="list-ico red"><span data-icon="ambulance"></span></div><div class="list-main grow"><strong>AMB-104 approaching</strong><span>4 minutes away · maintain green</span></div><span class="badge badge-critical">NOW</span></div>
+                <div class="list-row"><div class="list-ico amber"><span data-icon="traffic"></span></div><div class="list-main grow"><strong>Koyambedu pre-clearance</strong><span>Prepare lane 2 for priority request</span></div><span class="badge badge-warn">7 min</span></div>
+                <div class="list-row"><div class="list-ico blue"><span data-icon="route"></span></div><div class="list-main grow"><strong>Route A confirmed</strong><span>AI routing locked · no closures</span></div><span class="badge badge-info">10:08</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card map-card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="map"></span>Traffic grid · Chennai central</div><div class="card-sub">146 signals · 12 ambulances tracked</div></div>
+                <span class="badge badge-ok"><span data-icon="wifi"></span>Grid online</span>
+              </div>
+              <div class="map-wrap medium" data-map="traffic">
+                <div class="map-overlay map-live"><span class="dot"></span> Live traffic grid</div>
+                <div class="map-overlay map-tools"><button type="button">+</button><button type="button">−</button></div>
+                <div class="map-overlay map-legend">
+                  <span><i class="route"></i>Priority corridor</span>
+                  <span><i class="clear"></i>Green wave</span>
+                  <span><i class="congest"></i>Congestion</span>
+                  <span><i class="crit"></i>Emergency unit</span>
+                </div>
+                <div class="map-overlay map-scale">1 km</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="traffic"></span>Junction status</div><div class="card-sub">Corridors ahead of AMB-104</div></div><a class="card-link" href="route.html">Details <span data-icon="chevronRight"></span></a></div>
+              <div class="table-wrap">
+                <table class="table compact">
+                  <thead><tr><th>Junction</th><th>Distance</th><th>Traffic</th><th>Signal</th><th>State</th><th>Action</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="cell-strong">Anna Nagar Signal</span><span class="cell-sub">Corridor A-12</span></td><td>4.2 km</td><td><span class="badge badge-critical">Heavy</span></td><td><span class="badge badge-ok">GREEN</span></td><td><span class="badge badge-ok">Cleared</span></td><td><button class="btn btn-outline btn-sm" data-action="activate-priority">Hold</button></td></tr>
+                    <tr><td><span class="cell-strong">Koyambedu Junction</span><span class="cell-sub">Corridor B-04</span></td><td>8.6 km</td><td><span class="badge badge-warn">Medium</span></td><td><span class="badge badge-warn">AMBER</span></td><td><span class="badge badge-warn">Preparing</span></td><td><button class="btn btn-outline btn-sm" data-action="activate-priority">Prep</button></td></tr>
+                    <tr><td><span class="cell-strong">Vadapalani Signal</span><span class="cell-sub">Corridor C-08</span></td><td>12.9 km</td><td><span class="badge badge-low">Low</span></td><td><span class="badge badge-ok">GREEN</span></td><td><span class="badge badge-info">Auto</span></td><td><button class="btn btn-outline btn-sm" data-action="activate-priority">Prep</button></td></tr>
+                    <tr><td><span class="cell-strong">T. Nagar Junction</span><span class="cell-sub">Corridor D-02</span></td><td>15.4 km</td><td><span class="badge badge-warn">Medium</span></td><td><span class="badge badge-warn">AMBER</span></td><td><span class="badge badge-info">Auto</span></td><td><button class="btn btn-outline btn-sm" data-action="activate-priority">Prep</button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="gauge"></span>Corridor performance</div><div class="card-sub">Last 30 minutes</div></div></div>
+              <div class="hbar-row"><span class="small">Signal compliance</span><div class="hbar-track"><div class="hbar-fill green" style="width:97%"></div></div><span class="hbar-val">97%</span></div>
+              <div class="hbar-row"><span class="small">Clearance success</span><div class="hbar-track"><div class="hbar-fill green" style="width:92%"></div></div><span class="hbar-val">92%</span></div>
+              <div class="hbar-row"><span class="small">Congestion avoided</span><div class="hbar-track"><div class="hbar-fill amber" style="width:68%"></div></div><span class="hbar-val">68%</span></div>
+              <div class="hbar-row"><span class="small">Manual overrides</span><div class="hbar-track"><div class="hbar-fill red" style="width:12%"></div></div><span class="hbar-val">12%</span></div>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

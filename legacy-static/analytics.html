@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Analytics · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="analytics" data-role="admin">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span data-icon="sparkles"></span> AI analytics</div>
+            <h1>Network performance intelligence</h1>
+            <p>Operational trends across ambulances, traffic corridors and hospitals. All figures are simulated for this prototype.</p>
+          </div>
+          <div class="page-actions">
+            <span class="badge badge-violet">LifeLane Flow v2.4</span>
+            <select class="select" style="width:150px" aria-label="Date range"><option>Last 7 days</option><option>Last 30 days</option><option>This quarter</option></select>
+            <button class="btn btn-primary" data-action="export-report"><span data-icon="download"></span>Export report</button>
+          </div>
+        </div>
+
+        <div class="grid g-6">
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Avg response</div><div class="kpi-val">8<small>:42</small></div></div><div class="kpi-ico green"><span data-icon="timer"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowDownRight"></span>12%</span><span class="small muted">vs last week</span></div><div class="spark" data-spark="10.2,9.8,9.4,10.1,9.1,8.9,8.7" data-color="#16a34a"></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">ETA accuracy</div><div class="kpi-val">94.2<small>%</small></div></div><div class="kpi-ico blue"><span data-icon="crosshair"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowUpRight"></span>1.8%</span><span class="small muted">model improvement</span></div><div class="spark" data-spark="88,90,91,89,93,94,94.2" data-color="#2563eb"></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Time saved</div><div class="kpi-val">31.8<small>%</small></div></div><div class="kpi-ico violet"><span data-icon="zap"></span></div></div><div class="kpi-foot"><span class="small muted">vs standard routing</span></div><div class="spark" data-spark="12,16,19,24,27,30,31.8" data-color="#7c3aed"></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Patients served</div><div class="kpi-val">87</div></div><div class="kpi-ico amber"><span data-icon="users"></span></div></div><div class="kpi-foot"><span class="trend"><span data-icon="arrowUpRight"></span>12%</span><span class="small muted">today</span></div><div class="spark" data-spark="6,8,7,11,9,12,10" data-color="#d97706"></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Clearance success</div><div class="kpi-val">92<small>%</small></div></div><div class="kpi-ico green"><span data-icon="traffic"></span></div></div><div class="kpi-foot"><span class="small muted">146 signals</span></div><div class="spark" data-spark="84,86,88,87,90,91,92" data-color="#0d9488"></div></div>
+          <div class="kpi"><div class="kpi-top"><div><div class="kpi-label">Hospital readiness</div><div class="kpi-val">89<small>%</small></div></div><div class="kpi-ico red"><span data-icon="hospital"></span></div></div><div class="kpi-foot"><span class="small muted">avg across 18</span></div><div class="spark" data-spark="80,82,84,83,86,88,89" data-color="#e11d48"></div></div>
+        </div>
+
+        <div class="grid g-2 mt-16">
+          <div class="card">
+            <div class="card-hd">
+              <div><div class="card-title"><span data-icon="activity"></span>Emergency volume</div><div class="card-sub">Trips per day · last 7 days</div></div>
+              <span class="badge badge-info">87 this week</span>
+            </div>
+            <div class="chart" data-chart="analytics-volume"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd">
+              <div><div class="card-title"><span data-icon="crosshair"></span>ETA prediction accuracy</div><div class="card-sub">Actual vs AI-predicted arrival · %</div></div>
+              <span class="badge badge-violet">AI model</span>
+            </div>
+            <div class="chart" data-chart="analytics-eta"></div>
+            <div class="chart-legend"><span><i style="background:#16a34a"></i>ETA accuracy</span><span style="color:#94a3b8">Target 90%</span></div>
+          </div>
+        </div>
+
+        <div class="grid g-3 mt-16">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="timer"></span>Average travel time</div><div class="card-sub">Dispatch to hospital · minutes</div></div><span class="trend"><span data-icon="arrowDownRight"></span>5%</span></div>
+            <div class="chart" data-chart="analytics-travel"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="traffic"></span>Junction clearance</div><div class="card-sub">Avg hold time per junction · minutes</div></div><span class="badge badge-ok">Improved</span></div>
+            <div class="chart" data-chart="analytics-clearance"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="checkCircle"></span>Delay reduction</div><div class="card-sub">Traffic delay avoided · %</div></div><span class="badge badge-ok">+31.8%</span></div>
+            <div class="chart" data-chart="analytics-delay"></div>
+          </div>
+        </div>
+
+        <div class="grid g-3 mt-16">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="zap"></span>Response improvement</div><div class="card-sub">Cumulative time saved · %</div></div></div>
+            <div class="chart" data-chart="analytics-improve"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="hospital"></span>Hospital prep time</div><div class="card-sub">Alert to readiness · minutes</div></div></div>
+            <div class="chart" data-chart="analytics-prep"></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="sparkles"></span>AI insights</div><div class="card-sub">Generated 3 minutes ago</div></div><span class="badge badge-violet">AI</span></div>
+            <div class="ai-callout">
+              <div class="ai-ico"><span data-icon="zap"></span></div>
+              <div><strong>Shift resources to Adyar</strong><p>Fortis Malar's readiness dropped 12 points this week. Routing non-cardiac trauma to Kauvery could cut average response by 1m 40s.</p></div>
+            </div>
+            <div class="note green mt-16"><span data-icon="checkCircle"></span>Signal priority at Anna Nagar is delivering the largest time saving on Route A.</div>
+            <div class="note amber mt-16"><span data-icon="alert"></span>Koyambedu clearance delays peak between 18:00–20:00. Pre-emptive holds are recommended.</div>
+          </div>
+        </div>
+
+        <div class="grid g-2 mt-16" style="align-items:start">
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="server"></span>Model performance</div><div class="card-sub">LifeLane Flow v2.4</div></div><span class="badge badge-ok">Healthy</span></div>
+            <div class="hbar-row"><span class="small">ETA accuracy</span><div class="hbar-track"><div class="hbar-fill green" style="width:94%"></div></div><span class="hbar-val">94.2%</span></div>
+            <div class="hbar-row"><span class="small">Route optimality</span><div class="hbar-track"><div class="hbar-fill green" style="width:91%"></div></div><span class="hbar-val">91.0%</span></div>
+            <div class="hbar-row"><span class="small">Congestion prediction</span><div class="hbar-track"><div class="hbar-fill" style="width:88%"></div></div><span class="hbar-val">88.4%</span></div>
+            <div class="hbar-row"><span class="small">Hospital demand forecast</span><div class="hbar-track"><div class="hbar-fill amber" style="width:82%"></div></div><span class="hbar-val">82.1%</span></div>
+            <div class="divider"></div>
+            <div class="row between"><span class="small muted">Last retrained</span><strong style="font-size:11px">02 Dec 2026 · 03:00 AM</strong></div>
+            <div class="row between mt-16"><span class="small muted">Training samples</span><strong style="font-size:11px">1.24M trips</strong></div>
+            <div class="row between mt-16"><span class="small muted">Inference latency</span><strong style="font-size:11px;color:#15803d">142 ms</strong></div>
+          </div>
+          <div class="card">
+            <div class="card-hd"><div><div class="card-title"><span data-icon="gauge"></span>Operational KPIs</div><div class="card-sub">Week over week</div></div><span class="badge badge-info">Week 49</span></div>
+            <div class="table-wrap">
+              <table class="table compact">
+                <thead><tr><th>Metric</th><th>This week</th><th>Last week</th><th>Change</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="cell-strong">Avg response time</span></td><td>8m 42s</td><td>9m 55s</td><td><span class="trend"><span data-icon="arrowDownRight"></span>12%</span></td></tr>
+                  <tr><td><span class="cell-strong">Avg travel time</span></td><td>16m 18s</td><td>17m 12s</td><td><span class="trend"><span data-icon="arrowDownRight"></span>5%</span></td></tr>
+                  <tr><td><span class="cell-strong">Traffic delay</span></td><td>3m 41s</td><td>4m 30s</td><td><span class="trend"><span data-icon="arrowDownRight"></span>18%</span></td></tr>
+                  <tr><td><span class="cell-strong">Clearance success</span></td><td>92%</td><td>88%</td><td><span class="trend"><span data-icon="arrowUpRight"></span>4 pts</span></td></tr>
+                  <tr><td><span class="cell-strong">Handover time</span></td><td>2m 04s</td><td>2m 26s</td><td><span class="trend"><span data-icon="arrowDownRight"></span>15%</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <a class="btn btn-outline btn-block mt-16" href="history.html"><span data-icon="file"></span>Open emergency history</a>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>

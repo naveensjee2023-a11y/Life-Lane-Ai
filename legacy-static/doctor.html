@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Console · LifeLane AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="doctor" data-role="doctor">
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <div class="eyebrow danger"><span data-icon="stethoscope"></span> Doctor console</div>
+            <h1>Incoming cardiac emergency</h1>
+            <p>Review the pre-arrival clinical summary, accept the case and prepare the cath lab team. Patient data is streamed live from AMB-104.</p>
+          </div>
+          <div class="page-actions">
+            <span class="badge badge-warn" data-doc-status>PENDING ACCEPTANCE</span>
+            <button class="btn btn-outline" data-action="view-patient"><span data-icon="file"></span>View full patient</button>
+          </div>
+        </div>
+
+        <div class="grid g-3" style="grid-template-columns:1.35fr 1fr;align-items:start">
+          <div class="stack">
+            <div class="card">
+              <div class="card-hd">
+                <div><div class="card-title"><span data-icon="ambulance"></span>Pre-arrival summary</div><div class="card-sub">EMG-2026-1042 · AMB-104 · 14 minutes out</div></div>
+                <span class="badge badge-critical" data-pt-priority>Critical</span>
+              </div>
+              <div class="hero-mini">
+                <div class="blood-chip">O+<small>Blood</small></div>
+                <div class="grow">
+                  <strong style="font-size:16px" data-pt-name>Ravi Kumar</strong>
+                  <div class="small muted" data-pt-meta>45 yrs · Male · O+ · Heart Attack</div>
+                </div>
+                <span class="badge badge-critical">Cardiac</span>
+              </div>
+              <div class="grid g-4 mt-16" style="gap:8px">
+                <div class="ready-tile"><div class="ready-ico red"><span data-icon="heart"></span></div><div><span>Heart rate</span><strong>112 bpm</strong><small>tachycardic</small></div></div>
+                <div class="ready-tile"><div class="ready-ico amber"><span data-icon="activity"></span></div><div><span>Blood pressure</span><strong>150/95</strong><small>elevated</small></div></div>
+                <div class="ready-tile"><div class="ready-ico blue"><span data-icon="wind"></span></div><div><span>SpO₂</span><strong>94%</strong><small>4L O₂</small></div></div>
+                <div class="ready-tile"><div class="ready-ico green"><span data-icon="timer"></span></div><div><span>Temperature</span><strong>98.6°F</strong><small>normal</small></div></div>
+              </div>
+              <div class="divider"></div>
+              <div class="grid g-2" style="gap:16px">
+                <div>
+                  <strong style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#526480">Presenting symptoms</strong>
+                  <p class="small" style="line-height:1.65;margin-top:5px">Severe chest pain radiating to the left arm, shortness of breath, sweating and nausea. Patient is conscious and responsive.</p>
+                </div>
+                <div>
+                  <strong style="font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#526480">Medical history</strong>
+                  <p class="small" style="line-height:1.65;margin-top:5px">Known hypertension. No known drug allergies. Family history of cardiac disease. On aspirin 75mg daily.</p>
+                </div>
+              </div>
+              <div class="note red mt-16"><span data-icon="alert"></span>ECG transmitted by paramedic shows ST-elevation in leads II, III and aVF. Suspected inferior STEMI.</div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="activity"></span>Clinical plan</div><div class="card-sub">Recommended pre-arrival orders</div></div><span class="badge badge-violet">AI assisted</span></div>
+              <div class="check-list">
+                <div class="check-item done"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Activate cath lab</strong><span>Dr. Arjun lead · lab 2 · team scrubbing</span></div><span class="check-tag">Ready</span></div>
+                <div class="check-item done"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Reserve ICU Bed 07</strong><span>Post-procedure recovery · ventilator standby</span></div><span class="check-tag">Ready</span></div>
+                <div class="check-item"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Prepare dual antiplatelet therapy</strong><span>Aspirin 300mg + clopidogrel 600mg on arrival</span></div><span class="check-tag">Order</span></div>
+                <div class="check-item"><span class="check-box"><span data-icon="check"></span></span><div class="check-main"><strong>Consent and handover forms</strong><span>Attendant briefed by ER nurse</span></div><span class="check-tag">Hold</span></div>
+              </div>
+              <div class="row wrap mt-16" style="gap:8px">
+                <button class="btn btn-success" data-action="accept-emergency"><span data-icon="checkCircle"></span>Accept emergency</button>
+                <button class="btn btn-outline" data-action="mark-ready"><span data-icon="users"></span>Mark team ready</button>
+                <button class="btn btn-outline" data-action="view-patient"><span data-icon="eye"></span>View patient record</button>
+                <button class="btn btn-soft-blue" data-action="contact-ambulance"><span data-icon="phone"></span>Call ambulance</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card map-card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="navigation"></span>Ambulance approach</div><div class="card-sub">18.4 km · ETA 14 min</div></div><span class="badge badge-ok">On route</span></div>
+              <div class="map-wrap medium" data-map="doctor">
+                <div class="map-overlay map-live"><span class="dot"></span> Live approach</div>
+                <div class="map-overlay map-legend"><span><i class="route"></i>Route</span><span><i class="crit"></i>AMB-104</span></div>
+              </div>
+              <div class="stat-strip" style="grid-template-columns:1fr 1fr;border:0;border-top:1px solid var(--line);border-radius:0">
+                <div class="stat-cell"><span>ETA</span><strong class="red" data-eta="840">14:00</strong><small>cardiac priority</small></div>
+                <div class="stat-cell"><span>Distance</span><strong>18.4 km</strong><small>Route A</small></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="users"></span>Care team</div><div class="card-sub">Apollo cardiac unit</div></div></div>
+              <div class="list">
+                <div class="list-row"><div class="avatar-sm">DA</div><div class="list-main grow"><strong>Dr. Arjun</strong><span>Cardiologist · you</span></div><span class="badge badge-ok">Lead</span></div>
+                <div class="list-row"><div class="avatar-sm" style="background:#f5f3ff;color:#7c3aed;border-color:#e6dbff">PS</div><div class="list-main grow"><strong>Priya S.</strong><span>ER nurse · Cardiac Bay 2</span></div><span class="badge badge-ok">Ready</span></div>
+                <div class="list-row"><div class="avatar-sm" style="background:#ecfeff;color:#0e7490;border-color:#cffafe">RK</div><div class="list-main grow"><strong>Dr. Ravi K.</strong><span>Anaesthetist</span></div><span class="badge badge-info">On call</span></div>
+                <div class="list-row"><div class="avatar-sm" style="background:#fff7ed;color:#c2410c;border-color:#ffedd5">CT</div><div class="list-main grow"><strong>Cath team</strong><span>3 technicians · lab 2</span></div><span class="badge badge-ok">Ready</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><div><div class="card-title"><span data-icon="hospital"></span>Receiving facility</div><div class="card-sub">Apollo Hospital</div></div><span class="badge badge-ok">READY 92%</span></div>
+              <div class="row between"><span class="small muted">Cardiac Bay 2</span><strong style="font-size:11px">Reserved</strong></div>
+              <div class="row between mt-16"><span class="small muted">ICU Bed 07</span><strong style="font-size:11px">Ventilator ready</strong></div>
+              <div class="row between mt-16"><span class="small muted">Blood O+</span><strong style="font-size:11px">4 units reserved</strong></div>
+              <div class="row between mt-16"><span class="small muted">Cath lab 2</span><strong style="font-size:11px">Standby</strong></div>
+              <div class="divider"></div>
+              <a class="btn btn-outline btn-block" href="hospital.html"><span data-icon="hospital"></span>Hospital command</a>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/pages.js"></script>
+</body>
+</html>
